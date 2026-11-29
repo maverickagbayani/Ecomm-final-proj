@@ -50,7 +50,7 @@ async function load() {
       ${o.points_redeemed ? row('Watt Credits used', esc(o.points_redeemed)) : ''}
     </div>
     <div class="total-row"><span>Total paid</span><span>${peso(o.total)}</span></div>
-    <div class="ok-msg">+${esc(o.points_earned)} Watt Credits${o.off_peak ? ' (2× off-peak)' : ''}. Your balance: <b>${esc(o.points_balance)}</b>.</div>
+    <div class="ok-msg">+${esc(o.points_earned)} Watt Credits${o.off_peak ? ` (${esc(o.off_peak_multiplier || 2)}× off-peak)` : ''}. Your balance: <b>${esc(o.points_balance)}</b>.</div>
     <p class="note">Your ₱${esc(b.deposit)} deposit is refunded if you leave the plug on time.</p>
     <div class="btn-row">
       <button type="button" class="primary-btn" onclick="window.print()">Save receipt</button>
