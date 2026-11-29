@@ -140,6 +140,7 @@ router.get('/stations/:id/availability', async (req, res) => {
       slot_start: s.start.toISOString(),    // exact time, sent back when booking
       slot_end: s.end.toISOString(),
       off_peak: isOffPeak(s.start),         // true = 2× Watt Credits
+      off_peak_multiplier: OFF_PEAK_MULTIPLIER,
       ...(preview ? { points_earned: plan(s.start).bill.pointsEarned } : {}),
     })),
   });
