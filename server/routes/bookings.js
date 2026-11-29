@@ -111,6 +111,7 @@ router.post('/bookings/quote', async (req, res) => {
     points_earned: b.pointsEarned,
     points_redeemed: b.pointsRedeemed,
     off_peak: b.offPeak,
+    off_peak_multiplier: cfg.OFF_PEAK_MULTIPLIER,
     available: held.length === 0,
   });
 });
