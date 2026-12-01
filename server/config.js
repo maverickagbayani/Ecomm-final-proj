@@ -21,7 +21,7 @@ module.exports = {
 
   // Watt Credits (loyalty)
   POINTS_PER_PESO: 0.02, // 1 credit for every ₱50 of charging fee
-  OFF_PEAK_MULTIPLIER: 2, // GC1: reward charging during off-peak grid hours
+  OFF_PEAK_MULTIPLIER: 1.5, // GC1: reward charging during off-peak grid hours
   OFF_PEAK_START_HOUR: 22,
   OFF_PEAK_END_HOUR: 6,
   POINT_VALUE_CENTS: 100, // 1 credit = ₱1 when paying with Watt Credits
