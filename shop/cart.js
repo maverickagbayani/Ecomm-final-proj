@@ -42,7 +42,7 @@ const row = (label, value) => `<div class="info-row"><span>${esc(label)}</span><
       ${row('Charging fee', peso(b.charging))}
       ${row('Slot reservation fee', peso(b.reservation_fee))}
       ${row('Refundable overstay deposit', peso(b.deposit))}
-      ${row("Watt Credits you'll earn", '+' + esc(q.points_earned) + (q.off_peak ? ' (2× off-peak)' : ''))}
+      ${row('Watt Credits you\'ll earn', '+' + esc(q.points_earned) + (q.off_peak ? ` (${esc(q.off_peak_multiplier || 2)}× off-peak)` : ''))}
     </div>
     <div class="total-row"><span>Total</span><span>${peso(q.total)}</span></div>
     ${q.available ? '' : '<div class="error-msg" role="alert">Someone just booked this time. Choose another start time.</div>'}

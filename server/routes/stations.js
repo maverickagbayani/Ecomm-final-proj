@@ -13,7 +13,7 @@ const { openStartTimes } = require('../availability');                    // whi
 const { planCharge, isOffPeak } = require('../pricing');                  // energy, time window and bill; off-peak
 const { toId, validateCharge, hasErrors, errorBody } = require('../validate'); // ids and the car/charge inputs
 const { manila, manilaMidnight, addMinutes, isValidDateString, manilaClock } = require('../time'); // Manila time helpers
-const { CONNECTORS, BOOKING_DAYS_AHEAD, SLOT_MINUTES, PAYMENT_METHODS } = require('../config');  // plug types and limits
+const { CONNECTORS, BOOKING_DAYS_AHEAD, SLOT_MINUTES, PAYMENT_METHODS, OFF_PEAK_MULTIPLIER } = require('../config'); // plug types and limits
 
 const router = express.Router();
 
@@ -140,6 +140,7 @@ router.get('/stations/:id/availability', async (req, res) => {
       slot_start: s.start.toISOString(),    // exact time, sent back when booking
       slot_end: s.end.toISOString(),
       off_peak: isOffPeak(s.start),         // true = 2× Watt Credits
+      off_peak_multiplier: OFF_PEAK_MULTIPLIER,
       ...(preview ? { points_earned: plan(s.start).bill.pointsEarned } : {}),
     })),
   });
