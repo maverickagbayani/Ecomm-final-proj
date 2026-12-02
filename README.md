@@ -2,6 +2,8 @@
 
 EV charging-slot booking for Quezon City (ITMGT 45.03, GC2). Drivers browse stations, pick a plug and a time slot, book it, and earn Watt Credits.
 
+**What makes WattSpot different:** it books only as much time as your car needs. It works out the charge time from your battery % and holds just those 30-minute slots, so the next driver isn't blocked by a guess. The rule is in `chargingWindow()` in `server/pricing.js`. For example, a 60 kWh car on a 50 kW plug going from 50% to 60% holds 1 slot, and the same car going from 10% to 90% holds 2.
+
 ## Try it without installing anything
 
 The app is deployed at **https://wattspot-test.onrender.com**.
