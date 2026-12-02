@@ -11,10 +11,10 @@
     - 1 credit equals ₱1 toward future bookings (`POINT_VALUE_CENTS = 100`).
     - Credits are only calculated on `chargingCents` (not on the reservation fee or deposit)
     - bookings paid with Watt Credits earn `0` new credits.
-- During off-peak hours from 10:00 PM to 6:00 AM (`OFF_PEAK_START_HOUR = 22` to `OFF_PEAK_END_HOUR = 6`), the credits users get are doubled (`OFF_PEAK_MULTIPLIER = 2`).
+- During off-peak hours from 10:00 PM to 6:00 AM (`OFF_PEAK_START_HOUR = 22` to `OFF_PEAK_END_HOUR = 6`), credits are multiplied by `OFF_PEAK_MULTIPLIER`, now `1.5` (it was `2` before the decision in section 3).
   
 - Worked example (36 kWh charge at ₱26/kWh = ₱936 charging subtotal):
-  - Peak hours (`×1`): `Math.floor(936 * 0.02 * 1)` = 18 Watt Credits (₱18 value, covering 36%of the ₱50 reservation fee).
+  - Peak hours (`×1`): `Math.floor(936 * 0.02 * 1)` = 18 Watt Credits (₱18 value, covering 36% of the ₱50 reservation fee).
   - Off-peak hours (`×2`): `Math.floor(936 * 0.02 * 2)` = 37 Watt Credits (₱37 value, covering 74% of the ₱50 reservation fee).
 
 ## 3. Business Decision
