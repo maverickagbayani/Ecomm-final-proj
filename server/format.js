@@ -1,6 +1,6 @@
 // Turns database documents into the JSON the pages expect (field names kept from the original API).
 
-const { CONNECTORS, IDLE_GRACE_MINUTES } = require('./config');
+const { CONNECTORS, IDLE_GRACE_MINUTES, OFF_PEAK_MULTIPLIER } = require('./config');
 const { toIso, addMinutes, manila } = require('./time');
 const { is24h } = require('./availability');
 
@@ -101,6 +101,7 @@ function formatOrder(o) {
     points_redeemed: o.pointsRedeemed,
     points_balance: o.pointsBalance,
     off_peak: o.offPeak,
+    off_peak_multiplier: OFF_PEAK_MULTIPLIER, // shown on the confirmation page ("1.5× off-peak")
     status: o.status,
     createdAt: toIso(o.createdAt),
   };

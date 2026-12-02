@@ -167,7 +167,7 @@ async function loadTimes() {
       return;
     }
     select.innerHTML = data.starts.map(function (s) {
-      return '<option value="' + esc(s.slot_start) + '">' + clock12(s.time) + (s.off_peak ? ' · ' + (data.off_peak_multiplier || 2) + '× Watt Credits' : '') + '</option>';
+      return '<option value="' + esc(s.slot_start) + '">' + clock12(s.time) + (s.off_peak ? ' · ' + (s.off_peak_multiplier || data.off_peak_multiplier || 2) + '× Watt Credits' : '') + '</option>';
     }).join("");
     var saved = cart.get();
     if (saved && saved.product_id === state.plug.id && data.starts.some(function (s) { return s.slot_start === saved.slot_start; })) select.value = saved.slot_start;
