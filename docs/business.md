@@ -15,7 +15,7 @@
   
 - Worked example (36 kWh charge at ₱26/kWh = ₱936 charging subtotal):
   - Peak hours (`×1`): `Math.floor(936 * 0.02 * 1)` = 18 Watt Credits (₱18 value, covering 36% of the ₱50 reservation fee).
-  - Off-peak hours (`×2`): `Math.floor(936 * 0.02 * 2)` = 37 Watt Credits (₱37 value, covering 74% of the ₱50 reservation fee).
+  - Off-peak hours (`×1.5`): `Math.floor(936 * 0.02 * 1.5)` = 28 Watt Credits (₱28 value, covering 56% of the ₱50 reservation fee). Before the decision in section 3, `×2` gave 37 credits (74%).
 
 ## 3. Business Decision
 - Lower `OFF_PEAK_MULTIPLIER` in `server/config.js` (line 24) from 2 to 1.5
