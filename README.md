@@ -50,7 +50,7 @@ A quick test of the main flow:
    ```bash
    npm run seed
    ```
-   `npm run seed -- --reset` also deletes every booking, slot hold, customer and report. Only run it on the team's shared database if everyone agrees, because it erases all real test bookings.
+   `npm run seed:reset` (same as `npm run seed -- --reset`) wipes every booking, slot hold, customer and report, then adds sample data: 5 customers, 15 bookings from the past week and the next few days (one cancelled, one paid with Watt Credits) with their slot holds, and 4 incident reports. Only run it on the team's shared database if everyone agrees, because it erases all real test bookings.
 5. Start the server:
    ```bash
    npm start

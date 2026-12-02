@@ -37,7 +37,7 @@ Team rules
 
     3. Never commit node_modules/. Run npm install instead. .gitignore already excludes it.
 
-    4. Don't run npm run seed -- --reset on the shared database: it deletes everyone's bookings.
+    4. Don't run npm run seed:reset (or npm run seed -- --reset) on the shared database: it deletes everyone's bookings.
 
     5. One feature per branch and PR, so reviews stay small and easy to follow.
 
